@@ -1,0 +1,121 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #edf2f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 65%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: gray;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-box {
+    text-align: left;
+}
+
+.input-box label {
+    font-size: 14px;
+    color: #444;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+}
+
+.btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #2a9d8f, #3dbda7);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.reset-btn {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    background: #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.result-box {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    text-align: left;
+}
+
+.high {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+}
+
+.medium {
+    background: orange;
+}
+
+.low {
+    background: green;
+}
+
+.tips {
+    margin-top: 25px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+}
+
+.tip-item {
+    margin-bottom: 15px;
+}
+
+.input-box i {
+    margin-right: 5px;
+    color: #2a9d8f;
+}
+
+.tip-item i {
+    margin-right: 8px;
+    color: #2a9d8f;
+}
+
+input[readonly] {
+    background: #e0f7fa;
+}

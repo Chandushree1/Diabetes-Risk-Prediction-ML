@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🩺 Diabetes Prediction</h1>
+    <p class="subtitle">Enter your medical data below to get an instant risk assessment</p>
+
+    <div class="card">
+        <form action="/predict" method="post">
+
+            <div class="grid">
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-user"></i> Pregnancies (count)</label>
+                    <input name="Pregnancies" placeholder="e.g. 2" required>
+                </div>
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-droplet"></i> Glucose Level (mg/dl)</label>
+                    <input name="Glucose" placeholder="e.g. 120" required>
+                </div>
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-heart"></i> Blood Pressure (mmHg)</label>
+                    <input name="BloodPressure" placeholder="e.g. 80" required>
+                </div>
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-ruler"></i> Skin Thickness (mm)</label>
+                    <input name="SkinThickness" placeholder="e.g. 20" required>
+                </div>
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-syringe"></i> Insulin (mu/ml)</label>
+                    <input name="Insulin" placeholder="e.g. 85" required>
+                </div>
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-weight-scale"></i> BMI (kg/m²)</label>
+                    <input name="BMI" placeholder="e.g. 28.5" required>
+                </div>
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-dna"></i> Diabetes Pedigree</label>
+                    <input name="DiabetesPedigreeFunction" placeholder="e.g. 0.47" required>
+                </div>
+
+                <div class="input-box">
+                    <label><i class="fa-solid fa-calendar"></i> Age (years)</label>
+                    <input name="Age" placeholder="e.g. 45" required>
+                </div>
+                <div class="input-box">
+    <label><i class="fa-solid fa-ruler-vertical"></i> Height (cm)</label>
+    <input id="height" placeholder="e.g. 170">
+</div>
+
+<div class="input-box">
+    <label><i class="fa-solid fa-weight"></i> Weight (kg)</label>
+    <input id="weight" placeholder="e.g. 65">
+</div>
+
+<div class="input-box">
+    <label>BMI (Auto Calculated)</label>
+    <input name="BMI" id="bmi" placeholder="Auto" readonly>
+</div>
+            </div>
+
+            <button class="btn" type="submit">
+                <i class="fa-solid fa-bolt"></i> Predict
+            </button>
+
+            <button class="reset-btn" type="reset">Reset</button>
+
+        </form>
+    </div>
+
+    {% if prediction_text %}
+    <div class="result-box {{ level|lower }}">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> Diabetes Risk Detected</h2>
+        <p><strong>{{ prediction_text }}</strong> — {{ suggestion }}</p>
+        <p style="font-size:12px;">
+            ⚠ This is a simplified screening tool, not a medical diagnosis. Always consult your doctor.
+        </p>
+    </div>
+    {% endif %}
+
+    {% if level == "High" %}
+    <div class="tips">
+        <h2>Tips to Stay Healthy</h2>
+
+        <div class="tip-item">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <b> Healthy Weight Management</b><br>
+            Maintain a healthy weight through regular exercise and balanced diet.
+        </div>
+
+        <div class="tip-item">
+            <i class="fa-solid fa-utensils"></i>
+            <b> Balanced Diet</b><br>
+            Focus on vegetables, fruits, whole grains, and lean proteins.
+        </div>
+
+        <div class="tip-item">
+            <i class="fa-solid fa-person-running"></i>
+            <b> Regular Physical Activity</b><br>
+            Aim for at least 30 minutes of exercise daily.
+        </div>
+
+        <div class="tip-item">
+            <i class="fa-solid fa-droplet"></i>
+            <b> Stay Hydrated</b><br>
+            Drink enough water throughout the day.
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+<script>
+function calculateBMI() {
+    let h = document.getElementById("height").value;
+    let w = document.getElementById("weight").value;
+
+    if (h && w) {
+        let bmi = w / ((h / 100) * (h / 100));
+        document.getElementById("bmi").value = bmi.toFixed(2);
+    }
+}
+
+document.getElementById("height").addEventListener("input", calculateBMI);
+document.getElementById("weight").addEventListener("input", calculateBMI);
+
+
+// BP Suggestion
+document.querySelector("input[name='BloodPressure']").addEventListener("input", function () {
+    let bp = this.value;
+    let msg = "";
+
+    if (bp < 60) msg = "Low BP";
+    else if (bp <= 120) msg = "Normal BP";
+    else msg = "High BP";
+
+    this.title = msg;
+});
+</script>
+</body>
+</html>
